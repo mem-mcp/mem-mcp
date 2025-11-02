@@ -24,7 +24,7 @@
 ### STDIO（默认）
 
 ```bash
-go run ./cmd/server
+go run .
 ```
 
 适合与支持 MCP stdio 的客户端直接集成。
@@ -32,10 +32,18 @@ go run ./cmd/server
 ### Streamable HTTP
 
 ```bash
-MCP_TRANSPORT=http go run ./cmd/server
+MCP_TRANSPORT=http go run .
 ```
 
 服务将监听 `LISTEN_ADDR`，客户端应使用 MCP Streamable HTTP 协议进行通信。
+
+### 构建可执行文件
+
+```bash
+./scripts/build.sh
+```
+
+脚本会自动将构建产物输出到 `target/mem-mcp`，保持仓库根目录整洁。若需要额外的 `go build` 参数，可追加在脚本命令后。
 
 ## 提供的工具
 
@@ -66,7 +74,7 @@ CREATE TABLE memories (
 ## 开发与调试
 
 1. 准备 PostgreSQL，并保证连接串与 `DATABASE_URL` 匹配。
-2. 运行 `go mod tidy` 下载依赖，再执行 `go run ./cmd/server`。
+2. 运行 `go mod tidy` 下载依赖，再执行 `go run .`。
 3. 如需热加载或自定义日志，可在 MCP 客户端侧配合使用。
 
 至此，你就拥有了一个可复用的记忆管理 MCP 服务器 🚀
