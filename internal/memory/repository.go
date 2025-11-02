@@ -5,15 +5,17 @@ import (
 	"database/sql"
 	"errors"
 	"fmt"
+
+	"github.com/jmoiron/sqlx"
 )
 
 // Repository encapsulates SQL access for memory records.
 type Repository struct {
-	db *sql.DB
+	db *sqlx.DB
 }
 
-// NewRepository constructs a Repository backed by database/sql.
-func NewRepository(db *sql.DB) *Repository {
+// NewRepository constructs a Repository backed by sqlx.
+func NewRepository(db *sqlx.DB) *Repository {
 	return &Repository{db: db}
 }
 

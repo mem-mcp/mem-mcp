@@ -2,18 +2,19 @@ package db
 
 import (
 	"context"
-	"database/sql"
 	"embed"
 	"fmt"
 	"io/fs"
 	"sort"
+
+	"github.com/jmoiron/sqlx"
 )
 
 //go:embed migrations/*.sql
 var migrationFiles embed.FS
 
 // RunMigrations executes embedded SQL migration files in lexical order.
-func RunMigrations(ctx context.Context, database *sql.DB) error {
+func RunMigrations(ctx context.Context, database *sqlx.DB) error {
 	entries, err := fs.ReadDir(migrationFiles, "migrations")
 	if err != nil {
 		return fmt.Errorf("read embedded migrations: %w", err)
@@ -28,7 +29,7 @@ func RunMigrations(ctx context.Context, database *sql.DB) error {
 	}
 	sort.Strings(names)
 
-	tx, err := database.BeginTx(ctx, nil)
+	tx, err := database.BeginTxx(ctx, nil)
 	if err != nil {
 		return fmt.Errorf("start migration transaction: %w", err)
 	}

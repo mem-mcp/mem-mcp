@@ -2,10 +2,11 @@ package db
 
 import (
 	"context"
-	"database/sql"
 	"errors"
 	"fmt"
 	"time"
+
+	"github.com/jmoiron/sqlx"
 )
 
 const (
@@ -13,12 +14,12 @@ const (
 )
 
 // Connect opens a PostgreSQL connection using the pgx driver and validates it with a ping.
-func Connect(ctx context.Context, dsn string) (*sql.DB, error) {
+func Connect(ctx context.Context, dsn string) (*sqlx.DB, error) {
 	if dsn == "" {
 		return nil, errors.New("postgres connection string is empty")
 	}
 
-	db, err := sql.Open("pgx", dsn)
+	db, err := sqlx.Open("pgx", dsn)
 	if err != nil {
 		return nil, fmt.Errorf("open postgres connection: %w", err)
 	}
